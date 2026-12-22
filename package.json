@@ -1,0 +1,35 @@
+{
+  "name": "likelion-fourcut",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.1",
+    "nanoid": "^6.0.2",
+    "next": "^16.5.3",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "eslint": "$eslint"
+  }
+}

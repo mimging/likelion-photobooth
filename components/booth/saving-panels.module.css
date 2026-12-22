@@ -1,0 +1,32 @@
+/* 네 칸이 차례로 켜지는 진행 표시 */
+.cells {
+  display: grid;
+  gap: 6px;
+  width: 64px;
+  margin-bottom: 28px;
+}
+
+.cells span {
+  height: 34px;
+  background: var(--empty-cell);
+  animation: fill 1.6s infinite;
+}
+
+.cells span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.cells span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.cells span:nth-child(4) {
+  animation-delay: 0.6s;
+}
+
+@keyframes fill {
+  25%,
+  60% {
+    background: var(--orange);
+  }
+}

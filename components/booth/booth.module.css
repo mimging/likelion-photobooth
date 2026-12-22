@@ -1,0 +1,15 @@
+/* 화면 안의 길이는 이 상자를 기준으로 한 cqw, cqh로 정한다. Safari 주소창 때문에 높이가 달라져도 따라간다. */
+.booth {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.booth img {
+  pointer-events: none;
+}

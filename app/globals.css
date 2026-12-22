@@ -1,0 +1,57 @@
+:root {
+  /* 프레임 바깥 테두리와 같은 색이라, 완성본을 올리면 벽과 이어져 보인다. */
+  --orange: #fc6401;
+  --ink: #1d1a18;
+  --ink-raised: #2c2724;
+  --empty-cell: #3a3430;
+  --line: #6b6560;
+  --dim: #b5aca4;
+  --radius: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-fourcut), "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.5;
+  word-break: keep-all;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--ink);
+  color: #fff;
+}
+
+body,
+h1,
+p,
+fieldset {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

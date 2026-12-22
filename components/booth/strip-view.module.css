@@ -1,0 +1,20 @@
+.strip {
+  position: relative;
+  width: calc(var(--width) * var(--u));
+  height: calc(var(--height) * var(--u));
+}
+
+.item {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--width) * var(--u));
+  height: calc(var(--height) * var(--u));
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

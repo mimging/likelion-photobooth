@@ -1,0 +1,17 @@
+.body {
+  display: flex;
+  align-items: flex-end;
+  gap: 32px;
+  margin-top: 28px;
+}
+
+.qr {
+  flex: none;
+  width: min(420px, 52cqh, 37cqw);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.home {
+  margin-top: 20px;
+}

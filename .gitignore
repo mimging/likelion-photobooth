@@ -1,0 +1,12 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# 로컬에서 찍은 사진
+.data/
+
+.env*
+!.env.example
+.vercel/
+.DS_Store

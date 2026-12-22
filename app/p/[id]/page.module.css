@@ -1,0 +1,29 @@
+/* 프레임 바깥 테두리가 화면 배경과 이어져서, 화면 전체가 한 장의 네컷처럼 보인다. */
+.page {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+}
+
+.strip {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* 사진이 오기 전에 자리를 잡아 둔다. 받은 뒤에는 실제 비율을 따른다. */
+  aspect-ratio: auto 1174 / 3084;
+}
+
+.bar {
+  position: sticky;
+  bottom: 0;
+  /* 버튼 양 끝을 프레임 속 사진의 양 끝에 맞춘다. */
+  padding: 14px calc(52 / 1174 * 100%) calc(14px + env(safe-area-inset-bottom));
+  background: var(--orange);
+  text-align: center;
+}
+
+.expiry {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 700;
+}

@@ -1,0 +1,57 @@
+.screen {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  width: 100cqw;
+  height: 100cqh;
+  background: var(--orange);
+  color: var(--ink);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 7cqh 0 5cqh 6cqw;
+}
+
+.title {
+  color: #fff;
+  font-size: min(17cqw, 25cqh);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+
+.copy,
+.notice {
+  margin-top: auto;
+  font-size: clamp(22px, 2.3cqw, 27px);
+  font-weight: 700;
+}
+
+.notice {
+  max-width: 24em;
+  padding: 16px 22px;
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.start {
+  min-width: 320px;
+  min-height: 96px;
+  margin-top: 24px;
+  font-size: 34px;
+}
+
+.privacy {
+  margin-top: auto;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* 프레임 바깥 테두리가 벽과 같은 색이라 사진만 벽에 뚫린 창처럼 보인다. */
+.sample {
+  width: auto;
+  height: 100cqh;
+  margin-right: 7cqw;
+}

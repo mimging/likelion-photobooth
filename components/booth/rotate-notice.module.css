@@ -1,0 +1,43 @@
+.notice {
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-content: center;
+  justify-items: center;
+  gap: 48px;
+  padding: 32px;
+  background: var(--orange);
+  text-align: center;
+}
+
+@media (orientation: portrait) {
+  .notice {
+    display: grid;
+  }
+}
+
+.device {
+  width: 150px;
+  height: 210px;
+  border: 10px solid #fff;
+  border-radius: 20px;
+  animation: turn 2.4s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+}
+
+.text {
+  font-size: clamp(30px, 6vw, 48px);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+@keyframes turn {
+  0%,
+  20% {
+    transform: none;
+  }
+  60%,
+  100% {
+    transform: rotate(-90deg);
+  }
+}

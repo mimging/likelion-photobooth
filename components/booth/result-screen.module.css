@@ -1,0 +1,48 @@
+.screen {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6cqw;
+  width: 100cqw;
+  height: 100cqh;
+  padding: 28px 4cqw 28px 6cqw;
+}
+
+.strip {
+  width: auto;
+  height: calc(100cqh - 56px);
+}
+
+.title {
+  font-size: clamp(42px, 4.8cqw, 58px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.copy {
+  margin-top: 12px;
+  color: var(--dim);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.timer {
+  margin-top: 24px;
+  color: var(--dim);
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer strong {
+  color: #fff;
+  font-weight: 800;
+}
