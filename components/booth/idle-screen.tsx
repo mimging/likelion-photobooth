@@ -22,6 +22,7 @@ export function IdleScreen({ notice, onStart }: IdleScreenProps) {
   return (
     <main className={styles.screen}>
       <div className={styles.intro}>
+        <p className={styles.brand}>LIKELION</p>
         <h1 className={styles.title}>
           사자랑
           <br />

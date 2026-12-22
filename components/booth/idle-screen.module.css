@@ -14,6 +14,13 @@
   padding: 7cqh 0 5cqh 6cqw;
 }
 
+.brand {
+  margin-bottom: 1.5cqh;
+  font-size: clamp(18px, 1.9cqw, 24px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
 .title {
   color: #fff;
   font-size: min(17cqw, 25cqh);
