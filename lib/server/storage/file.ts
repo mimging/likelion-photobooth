@@ -16,7 +16,7 @@ const pathOf = (id: string) => path.join(directory, `${id}.jpg`);
 
 /** 로컬 개발용. 계정 없이 .data/photos 폴더에 저장한다. */
 export const fileStorage: PhotoStorage = {
-  async save(id, jpeg) {
+  async save({ id }, jpeg) {
     await mkdir(directory, { recursive: true });
     await writeFile(pathOf(id), jpeg, { flag: "wx" });
     await removeExpired();

@@ -47,24 +47,13 @@ export function SaveButton({ photoUrl }: { photoUrl: string }) {
   }
 
   return (
-    <>
-      <a
-        className={`${button.ink} ${styles.save}`}
-        href={`${photoUrl}?download=1`}
-        onClick={share}
-      >
-        {isPreparing ? "사진 준비 중" : "사진 저장"}
-      </a>
-      <p className={styles.hint}>
-        {isIos && (
-          <>
-            ‘이미지 저장’을 누르면 사진 앱에 들어가요.
-            <br />
-          </>
-        )}
-        저장이 안 되면 사진을 길게 눌러 주세요.
-      </p>
-    </>
+    <a
+      className={`${button.primary} ${styles.save}`}
+      href={`${photoUrl}?download=1`}
+      onClick={share}
+    >
+      {isPreparing ? "사진 준비 중" : "사진 저장"}
+    </a>
   );
 }
 

@@ -25,9 +25,7 @@ export function QrPanel({ photo, onDone }: QrPanelProps) {
     <>
       <h1 className={result.title}>QR을 찍어 사진을 받으세요</h1>
       <p className={result.copy}>
-        함께 찍은 사람 모두 이 QR로 받을 수 있어요.
-        <br />
-        {formatExpiry(photo.expiresAt)}까지 열려요.
+        {formatExpiry(photo.expiresAt)}까지만 받을 수 있어요.
       </p>
       <div className={styles.body}>
         <QrCode className={styles.qr} value={photo.url} />

@@ -2,6 +2,7 @@ import "server-only";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { config } from "@/lib/config";
+import { formatExpiry } from "@/lib/format-expiry";
 
 const COOKIE_NAME = "fourcut_booth";
 /** .env.example에 공개된 값이라 배포에 쓰면 누구나 쿠키를 위조할 수 있다. */
@@ -18,6 +19,9 @@ export function findSettingsProblem(): string | null {
   }
   if (VERCEL && SESSION_SECRET === EXAMPLE_SECRET) {
     return "SESSION_SECRET이 예시 값입니다. 새로 만든 값으로 바꿔 주세요.";
+  }
+  if (Date.parse(config.photosUntil) <= Date.now()) {
+    return `사진을 받을 수 있는 기한(${formatExpiry(config.photosUntil)})이 지났어요. 부스를 다시 열려면 lib/config.ts의 photosUntil을 바꿔 주세요.`;
   }
   return null;
 }

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import button from "@/components/button.module.css";
 import { config } from "@/lib/config";
+import { formatExpiry } from "@/lib/format-expiry";
 import { frameUrl } from "@/lib/frame";
 import styles from "./idle-screen.module.css";
 
@@ -24,7 +25,7 @@ export function IdleScreen({ notice, onStart }: IdleScreenProps) {
       <div className={styles.intro}>
         <p className={styles.brand}>LIKELION</p>
         <h1 className={styles.title}>
-          사자랑
+          사자
           <br />
           네컷
         </h1>
@@ -45,16 +46,18 @@ export function IdleScreen({ notice, onStart }: IdleScreenProps) {
           disabled={isStarting}
           onClick={start}
         >
-          {isStarting ? "카메라 켜는 중" : "시작하기"}
+          {isStarting ? "카메라 켜는 중" : "촬영하기"}
         </button>
         <p className={styles.privacy}>
-          사진은 QR 전달용으로 저장되고 {config.retentionDays}일 뒤 삭제됩니다
+          사진은 {formatExpiry(config.photosUntil)}까지만 받을 수 있어요.
+          <br />
+          QR 전달용으로만 저장되고, 기한이 지나면 삭제돼요.
         </p>
       </div>
       <img
-        className={styles.sample}
-        src={frameUrl(config.frame, "sample.jpg")}
-        alt="사자와 함께 찍은 네컷 사진 예시"
+        className={styles.frame}
+        src={frameUrl(config.frame, "frame.png")}
+        alt="네컷 사진 프레임"
       />
     </main>
   );

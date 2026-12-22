@@ -45,7 +45,7 @@ export function BoothFlow() {
   }, [strip]);
 
   useEffect(() => {
-    // 여기서 실패해도 시작하기를 누를 때 다시 받는다.
+    // 여기서 실패해도 촬영하기를 누를 때 다시 받는다.
     preloadFrame(config.frame).catch(() => {});
   }, []);
 

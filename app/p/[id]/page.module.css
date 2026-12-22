@@ -1,29 +1,21 @@
-/* 프레임 바깥 테두리가 화면 배경과 이어져서, 화면 전체가 한 장의 네컷처럼 보인다. */
+/* 화면을 위아래로 당겼을 때 드러나는 곳까지 같은 색으로 맞춘다. */
+body:has(.page) {
+  background: #111111;
+}
+
+/* 스크롤하지 않아도 네 컷과 저장 버튼이 한 화면에 다 보인다. */
 .page {
-  max-width: 480px;
-  min-height: 100dvh;
-  margin: 0 auto;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 24px;
+  /* 휴대폰을 눕히면 사진이 너무 작아지므로 이보다 낮은 화면에서는 스크롤한다. */
+  height: max(100dvh, 400px);
+  padding: 24px max(24px, 50% - 216px) calc(24px + env(safe-area-inset-bottom));
 }
 
 .strip {
-  display: block;
-  width: 100%;
-  height: auto;
+  height: 100%;
   /* 사진이 오기 전에 자리를 잡아 둔다. 받은 뒤에는 실제 비율을 따른다. */
   aspect-ratio: auto 1174 / 3084;
-}
-
-.bar {
-  position: sticky;
-  bottom: 0;
-  /* 버튼 양 끝을 프레임 속 사진의 양 끝에 맞춘다. */
-  padding: 14px calc(52 / 1174 * 100%) calc(14px + env(safe-area-inset-bottom));
-  background: var(--orange);
-  text-align: center;
-}
-
-.expiry {
-  margin-top: 4px;
-  font-size: 15px;
-  font-weight: 700;
 }

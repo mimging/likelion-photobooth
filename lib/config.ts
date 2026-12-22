@@ -7,7 +7,7 @@ interface FourcutConfig {
   retakes: number;
   reviewSeconds: number;
   qrSeconds: number;
-  retentionDays: number;
+  photosUntil: string;
   jpegQuality: number;
   cameraSide: CameraSide;
   boothSessionDays: number;
@@ -24,7 +24,7 @@ export const config: FourcutConfig = {
   frame: "likelion",
 
   /** 컷마다 주어지는 시간 */
-  shotSeconds: 5,
+  shotSeconds: 7,
   /** 찍힌 컷을 보여 주는 시간 */
   shotHoldSeconds: 1.5,
   /** 4컷이 끝난 뒤 전체를 다시 찍을 수 있는 횟수 */
@@ -34,8 +34,11 @@ export const config: FourcutConfig = {
   /** QR 화면에서 첫 화면으로 돌아가기까지 */
   qrSeconds: 90,
 
-  /** 사진 보관 기간. Vercel Blob은 1~730일만 받는다. */
-  retentionDays: 7,
+  /**
+   * 사진을 받을 수 있는 마지막 시각. 언제 찍은 사진이든 이때까지만 열리고, 지나면 부스도 열리지 않는다.
+   * 다른 행사에 다시 쓸 때 바꾼다. Vercel Blob은 730일 뒤까지만 보관해 준다.
+   */
+  photosUntil: "2026-12-31T23:59:59+09:00",
   jpegQuality: 0.9,
 
   /** 아이패드를 가로로 놓았을 때 전면 카메라가 있는 쪽. 기기마다 PIN 화면에서 바꿀 수 있다. */

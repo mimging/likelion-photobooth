@@ -11,10 +11,11 @@ export interface FrameSpec {
   width: number;
   height: number;
   background: string;
-  /** 사진을 칸보다 사방으로 이만큼 크게 그려 테두리와의 틈을 없앤다. */
+  /**
+   * 테두리와 칸의 경계가 어긋날 수 있는 폭.
+   * 사진은 칸보다 이만큼 크게 그려 틈을 없애고, 촬영 화면은 이만큼 안쪽만 보여 줘 테두리가 비치지 않게 한다.
+   */
   bleed: number;
-  /** 촬영 화면에서 칸 위아래로 보여 주는 여백. 더 넓히면 앞 칸 캐릭터의 발이 보인다. */
-  preview: { top: number; bottom: number };
   cells: FrameCell[];
 }
 

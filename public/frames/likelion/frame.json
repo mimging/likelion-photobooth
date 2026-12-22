@@ -3,7 +3,6 @@
   "height": 3084,
   "background": "#FC6401",
   "bleed": 6,
-  "preview": { "top": 20, "bottom": 24 },
   "cells": [
     { "x": 52, "y": 188, "width": 1070, "height": 662, "hint": "사자가 오른쪽에 있어요" },
     { "x": 52, "y": 890, "width": 1070, "height": 668, "hint": "이번엔 사자가 왼쪽이에요" },

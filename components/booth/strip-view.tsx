@@ -34,6 +34,11 @@ export function photoPlace(spec: FrameSpec, index: number, className = "") {
   };
 }
 
+/** 한 칸만 크게 보여 줄 때 StripView에서 잘라 낼 자리 */
+export function cellPlace(spec: FrameSpec, index: number) {
+  return toVariables(photoRect(spec.cells[index], -spec.bleed));
+}
+
 function toVariables({ x, y, width, height }: Rect) {
   return {
     "--x": x,

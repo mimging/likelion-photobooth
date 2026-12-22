@@ -14,12 +14,9 @@ export interface PhotoId {
  * 사진을 내줄 때마다 저장소에 만료일을 물어볼 필요가 없다.
  * 만료 시각을 고친 주소는 저장된 파일 이름과 달라지므로 열리지 않는다.
  */
-export function createPhotoId(retentionDays: number): PhotoId {
-  const expiresAt = Math.floor(Date.now() / 1000) + retentionDays * 86_400;
-  return {
-    id: nanoid(RANDOM_LENGTH) + expiresAt.toString(36),
-    expiresAt: new Date(expiresAt * 1000),
-  };
+export function createPhotoId(expiresAt: Date): PhotoId {
+  const seconds = Math.floor(expiresAt.getTime() / 1000);
+  return { id: nanoid(RANDOM_LENGTH) + seconds.toString(36), expiresAt };
 }
 
 export function parsePhotoId(id: string): PhotoId | null {
